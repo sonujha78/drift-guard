@@ -14,3 +14,8 @@
 - Expected (refined before the drill): reported as orphaned, NOT pruned.
 - Actual: `dg-rogue` Deployment created in prod. Argo CD raised `Application has 3 orphaned resources` (AppProject `orphanedResources.warn: true`). The Deployment kept running (1/1) until I deleted it by hand. PASS.
 - Lesson: prune only removes resources Argo CD tracks. Unmanaged resources need orphan monitoring plus a human (or a separate cleanup job).
+
+## Drill 8: resource deleted from Git
+- Expected: prune removes it from the cluster.
+- Actual: ConfigMap `dg-extra` added via Git (appeared in dev), then removed from Git. Pruned from the cluster **28.3 s** after the push. PASS.
+- Note: Argo CD reconciliation interval was lowered to 30 s (`timeout.reconciliation`) for the drills, so this time reflects polling, not a webhook. Default is about 3 min.
