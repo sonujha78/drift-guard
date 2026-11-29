@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: dg-extra
-data:
-  purpose: "prune drill"
