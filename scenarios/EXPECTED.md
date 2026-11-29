@@ -15,3 +15,8 @@ Actual results go in reports/RESULTS.md after each drill.
 | 8 | Resource deleted from Git | Prune removes it from the cluster. |
 | 9 | Extra Deployment created by hand in prod | Detected as unmanaged and reported (removed if prune applies). |
 | 10 | Git repo unreachable for a few minutes | Running workloads untouched. Argo CD recovers by itself afterwards. |
+
+## Refinement for drill 9 (written before running it)
+Argo CD prunes only resources it tracks, so a hand-made Deployment in prod is NOT deleted.
+With orphan monitoring on (AppProject `orphanedResources.warn: true`), dg-prod shows an
+OrphanedResourceWarning naming the rogue Deployment. The Deployment keeps running until a human removes it.
