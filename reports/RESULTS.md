@@ -9,3 +9,8 @@
 ## Drill 2: manual ConfigMap edit in dev
 - Expected: change reverted, pods pick up the Git value.
 - Actual: GREETING patched to "HACKED BY HAND", reverted to Git value in **1.2 s**. A freshly restarted pod serves the Git value. PASS.
+
+## Drill 9: extra Deployment created by hand in prod
+- Expected (refined before the drill): reported as orphaned, NOT pruned.
+- Actual: `dg-rogue` Deployment created in prod. Argo CD raised `Application has 3 orphaned resources` (AppProject `orphanedResources.warn: true`). The Deployment kept running (1/1) until I deleted it by hand. PASS.
+- Lesson: prune only removes resources Argo CD tracks. Unmanaged resources need orphan monitoring plus a human (or a separate cleanup job).
