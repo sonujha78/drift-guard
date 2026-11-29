@@ -1,0 +1,8 @@
+replicaCount: 1
+env: staging
+image: {tag: "2767a9e"}
+featureNewBanner: false
+service: {nodePort: 30082}
+resources:
+  requests: {cpu: 25m, memory: 32Mi}
+  limits: {cpu: 150m, memory: 96Mi}

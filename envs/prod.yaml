@@ -1,0 +1,8 @@
+replicaCount: 2
+env: prod
+image: {tag: "2767a9e"}
+featureNewBanner: false
+service: {nodePort: 30083}
+resources:
+  requests: {cpu: 50m, memory: 48Mi}
+  limits: {cpu: 200m, memory: 128Mi}

@@ -1,0 +1,13 @@
+replicaCount: 1
+image:
+  repository: dg-app
+  tag: ""
+  pullPolicy: IfNotPresent
+env: dev
+greeting: "hello from drift-guard"
+featureNewBanner: false
+service:
+  nodePort: 30081
+resources:
+  requests: {cpu: 25m, memory: 32Mi}
+  limits: {cpu: 100m, memory: 64Mi}
