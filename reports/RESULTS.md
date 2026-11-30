@@ -35,3 +35,8 @@
 - Actual: `git revert f57d6b3` pushed as `79894fa`. dg-dev went from Degraded to Synced + Healthy **30.1 s** after the push. Bad pod removed, dev kept serving `1.1.0` the whole time. PASS.
 - Note: recovery is fast because the old pod was never removed (the bad rollout had stalled), and most of the 30 s is the polling interval. A webhook would cut it further.
 - Rollback is a reviewed, auditable Git commit, not commands typed from memory.
+
+## Drill 6: PR with `image: app:latest`
+- Expected: CI fails and names the violated rule.
+- Actual: PR #1 set dev tag to `latest`. `validate (dev)` failed at the conftest step: `RULE no-latest-tag: container 'app' uses image 'dg-app:latest'` (27 tests, 26 passed, 1 failure). Staging and prod checks stayed green. PASS.
+- Gate enforcement: branch protection on `main` requires PR plus `validate (dev|staging|prod)`, with no bypass. The Merge button was disabled for PR #1.
