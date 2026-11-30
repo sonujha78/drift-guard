@@ -50,3 +50,9 @@
 - Expected: a change reaches prod only after dev and staging, each step a pull request.
 - Actual: tag `1.1.0` was in dev (drill 3). PR #5 promoted it to staging, PR #6 promoted it to prod (`scripts/promote.sh`). Each PR passed the required `validate` checks (prod also runs the `prod-replicas` policy) before merge. After PR #5, staging served `1.1.0` while prod stayed on `2767a9e`. After PR #6, all three envs served `1.1.0`, prod ran 2 pods, all apps Synced and Healthy. PASS.
 - Enforced by branch protection: no direct push to `main`, merge blocked until all checks are green, no bypass.
+
+## Drill 10: Git repository unreachable
+- Expected: running workloads untouched, controller recovers by itself afterwards.
+- Actual: Git was made unreachable for Argo CD's repo-server (`github.com` pointed to 127.0.0.1). Argo CD raised `failed to list refs ... dial` on dg-prod. After 90 s of outage the prod pod list was **identical** and prod kept serving `1.1.0`. After access was restored the error cleared on its own and dg-prod was Synced + Healthy **30.0 s** after the repo-server rollout finished. PASS.
+- Note: the recovery time includes the repo-server restart and the 30 s polling interval.
+- Lesson: a Git outage stops new deployments, not running workloads.
