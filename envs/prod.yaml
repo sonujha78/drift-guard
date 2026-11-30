@@ -1,6 +1,6 @@
 replicaCount: 2
 env: prod
-image: {tag: "2767a9e"}
+image: {tag: "1.1.0"}
 featureNewBanner: false
 service: {nodePort: 30083}
 resources:
