@@ -56,3 +56,9 @@
 - Actual: Git was made unreachable for Argo CD's repo-server (`github.com` pointed to 127.0.0.1). Argo CD raised `failed to list refs ... dial` on dg-prod. After 90 s of outage the prod pod list was **identical** and prod kept serving `1.1.0`. After access was restored the error cleared on its own and dg-prod was Synced + Healthy **30.0 s** after the repo-server rollout finished. PASS.
 - Note: the recovery time includes the repo-server restart and the 30 s polling interval.
 - Lesson: a Git outage stops new deployments, not running workloads.
+
+## Drift reporter and sync pause (M8, risk "self-heal fights a human")
+- Expected: a report built from real cluster state shows drift, with names and field names only. Pausing sync for an application works.
+- Actual: auto-sync on dg-prod was paused (`syncPolicy.automated: null`), prod was scaled to 3 by hand and a rogue Deployment was added. `scripts/drift_report.py` showed prod `OutOfSync`, 1 drifted resource (`Deployment/dg-app`, field `spec.replicas`) and 1 unmanaged (`Deployment/dg-rogue`), exit code 1. After auto-sync was restored, replicas went back to 2 and the next report was clean (exit 0). PASS.
+- Reports: `reports/drift-report-with-drift.md|json` (during drift) and `reports/drift-report.md|json` (clean).
+- Reports contain resource names, counts and field names only, no values.
