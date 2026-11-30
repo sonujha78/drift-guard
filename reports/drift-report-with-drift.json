@@ -1,0 +1,51 @@
+{
+  "generated_utc": "2026-11-30 04:26:55Z",
+  "environments": {
+    "dev": {
+      "argocd": {
+        "sync": "Synced",
+        "health": "Healthy",
+        "auto_sync": true
+      },
+      "managed_resources": 3,
+      "drifted_count": 0,
+      "drifted": [],
+      "unmanaged_count": 0,
+      "unmanaged": []
+    },
+    "staging": {
+      "argocd": {
+        "sync": "Synced",
+        "health": "Healthy",
+        "auto_sync": true
+      },
+      "managed_resources": 3,
+      "drifted_count": 0,
+      "drifted": [],
+      "unmanaged_count": 0,
+      "unmanaged": []
+    },
+    "prod": {
+      "argocd": {
+        "sync": "OutOfSync",
+        "health": "Healthy",
+        "auto_sync": false
+      },
+      "managed_resources": 3,
+      "drifted_count": 1,
+      "drifted": [
+        {
+          "resource": "Deployment/dg-app",
+          "issue": "field mismatch",
+          "fields": [
+            "spec.replicas"
+          ]
+        }
+      ],
+      "unmanaged_count": 1,
+      "unmanaged": [
+        "Deployment/dg-rogue"
+      ]
+    }
+  }
+}
