@@ -24,3 +24,8 @@
 - Expected: dev updates by itself, staging and prod stay on the old tag.
 - Actual: tag `1.1.0` merged to `envs/dev.yaml` only. Dev served `1.1.0` **44.9 s** after the push (30 s polling plus rollout). Staging and prod stayed on `2767a9e`. PASS.
 - Note: right after the first poll hit `1.1.0`, one more curl still returned the old version because the old pod was still terminating during the rolling update. A re-check showed one pod, image `1.1.0`, all requests `1.1.0`.
+
+## Drill 4: release with a broken readiness probe (dev)
+- Expected: rollout stops, old pods keep serving, health = Degraded.
+- Actual: bad commit `f57d6b3` (readiness path `/broken`) merged. New pod stayed `0/1`, old pod stayed `1/1` and kept serving `1.1.0`. Argo CD health went Healthy -> Progressing -> **Degraded about 90 s after the push** (30 s polling plus `progressDeadlineSeconds: 60`). PASS.
+- Note: chart was changed first (separate good commit) to make the readiness path a value and set `progressDeadlineSeconds: 60`, otherwise Degraded takes about 10 min.
