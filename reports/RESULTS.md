@@ -29,3 +29,9 @@
 - Expected: rollout stops, old pods keep serving, health = Degraded.
 - Actual: bad commit `f57d6b3` (readiness path `/broken`) merged. New pod stayed `0/1`, old pod stayed `1/1` and kept serving `1.1.0`. Argo CD health went Healthy -> Progressing -> **Degraded about 90 s after the push** (30 s polling plus `progressDeadlineSeconds: 60`). PASS.
 - Note: chart was changed first (separate good commit) to make the readiness path a value and set `progressDeadlineSeconds: 60`, otherwise Degraded takes about 10 min.
+
+## Drill 5: rollback with `git revert`
+- Expected: cluster returns to last good version, time from revert to Healthy measured.
+- Actual: `git revert f57d6b3` pushed as `79894fa`. dg-dev went from Degraded to Synced + Healthy **30.1 s** after the push. Bad pod removed, dev kept serving `1.1.0` the whole time. PASS.
+- Note: recovery is fast because the old pod was never removed (the bad rollout had stalled), and most of the 30 s is the polling interval. A webhook would cut it further.
+- Rollback is a reviewed, auditable Git commit, not commands typed from memory.
