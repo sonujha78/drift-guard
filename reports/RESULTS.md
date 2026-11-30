@@ -62,3 +62,7 @@
 - Actual: auto-sync on dg-prod was paused (`syncPolicy.automated: null`), prod was scaled to 3 by hand and a rogue Deployment was added. `scripts/drift_report.py` showed prod `OutOfSync`, 1 drifted resource (`Deployment/dg-app`, field `spec.replicas`) and 1 unmanaged (`Deployment/dg-rogue`), exit code 1. After auto-sync was restored, replicas went back to 2 and the next report was clean (exit 0). PASS.
 - Reports: `reports/drift-report-with-drift.md|json` (during drift) and `reports/drift-report.md|json` (clean).
 - Reports contain resource names, counts and field names only, no values.
+
+## One command up, one command down (Definition of Done)
+- Expected: one command creates and one command destroys the whole local platform.
+- Actual: `scripts/down.sh` deleted `dg-cluster`. `scripts/up.sh` then rebuilt everything (cluster, images, Argo CD, 3 Applications) in **126 s**. All three apps Synced + Healthy, dev, staging and prod all served `1.1.0`, with no `kubectl apply` of the workloads (Git did that). PASS.
