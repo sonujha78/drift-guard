@@ -40,3 +40,8 @@
 - Expected: CI fails and names the violated rule.
 - Actual: PR #1 set dev tag to `latest`. `validate (dev)` failed at the conftest step: `RULE no-latest-tag: container 'app' uses image 'dg-app:latest'` (27 tests, 26 passed, 1 failure). Staging and prod checks stayed green. PASS.
 - Gate enforcement: branch protection on `main` requires PR plus `validate (dev|staging|prod)`, with no bypass. The Merge button was disabled for PR #1.
+
+## Drill 7: PR with invalid YAML
+- Expected: CI fails at the schema step, before any cluster is involved.
+- Actual: PR #3 set `replicaCount: "two"` in dev values. Helm lint and render passed (valid YAML), then `Schema check (kubeconform)` failed: `'/spec/replicas' ... expected integer or null, but got string` (3 resources, 2 valid, 1 invalid). Policy check was skipped. Staging and prod stayed green. PASS.
+- Note: plain YAML syntax errors are caught even earlier, by `helm lint`. I used a type error to prove the schema step specifically.
