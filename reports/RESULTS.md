@@ -45,3 +45,8 @@
 - Expected: CI fails at the schema step, before any cluster is involved.
 - Actual: PR #3 set `replicaCount: "two"` in dev values. Helm lint and render passed (valid YAML), then `Schema check (kubeconform)` failed: `'/spec/replicas' ... expected integer or null, but got string` (3 resources, 2 valid, 1 invalid). Policy check was skipped. Staging and prod stayed green. PASS.
 - Note: plain YAML syntax errors are caught even earlier, by `helm lint`. I used a type error to prove the schema step specifically.
+
+## Promotion flow: dev -> staging -> prod (M6)
+- Expected: a change reaches prod only after dev and staging, each step a pull request.
+- Actual: tag `1.1.0` was in dev (drill 3). PR #5 promoted it to staging, PR #6 promoted it to prod (`scripts/promote.sh`). Each PR passed the required `validate` checks (prod also runs the `prod-replicas` policy) before merge. After PR #5, staging served `1.1.0` while prod stayed on `2767a9e`. After PR #6, all three envs served `1.1.0`, prod ran 2 pods, all apps Synced and Healthy. PASS.
+- Enforced by branch protection: no direct push to `main`, merge blocked until all checks are green, no bypass.
