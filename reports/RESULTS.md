@@ -66,3 +66,8 @@
 ## One command up, one command down (Definition of Done)
 - Expected: one command creates and one command destroys the whole local platform.
 - Actual: `scripts/down.sh` deleted `dg-cluster`. `scripts/up.sh` then rebuilt everything (cluster, images, Argo CD, 3 Applications) in **126 s**. All three apps Synced + Healthy, dev, staging and prod all served `1.1.0`, with no `kubectl apply` of the workloads (Git did that). PASS.
+
+## Safety guard and secret scan (Definition of Done)
+- Expected: no script can touch a cluster other than `kind-dg-cluster`. No secret value in Git or in any report.
+- Actual (guard): with kube context `fake-prod` active, `scripts/apps-apply.sh` stopped with `REFUSED: current kube context is 'fake-prod', expected 'kind-dg-cluster'` and exit code 1. Every script sources `scripts/lib.sh`, which runs this check. PASS.
+- Actual (secrets): `git grep` for password, api key, private key, token and similar patterns over tracked files found nothing. The demo uses no Secret objects at all, and the CI policy `no-plain-secret` would block one that carries data. PASS.
