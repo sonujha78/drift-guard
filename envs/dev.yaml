@@ -6,3 +6,4 @@ service: {nodePort: 30081}
 resources:
   requests: {cpu: 25m, memory: 32Mi}
   limits: {cpu: 100m, memory: 64Mi}
+readinessPath: /broken
