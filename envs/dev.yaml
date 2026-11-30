@@ -1,6 +1,6 @@
 replicaCount: 1
 env: dev
-image: {tag: "1.1.0"}
+image: {tag: "latest"}
 featureNewBanner: true
 service: {nodePort: 30081}
 resources:
