@@ -19,3 +19,8 @@
 - Expected: prune removes it from the cluster.
 - Actual: ConfigMap `dg-extra` added via Git (appeared in dev), then removed from Git. Pruned from the cluster **28.3 s** after the push. PASS.
 - Note: Argo CD reconciliation interval was lowered to 30 s (`timeout.reconciliation`) for the drills, so this time reflects polling, not a webhook. Default is about 3 min.
+
+## Drill 3: new image tag merged to dev values
+- Expected: dev updates by itself, staging and prod stay on the old tag.
+- Actual: tag `1.1.0` merged to `envs/dev.yaml` only. Dev served `1.1.0` **44.9 s** after the push (30 s polling plus rollout). Staging and prod stayed on `2767a9e`. PASS.
+- Note: right after the first poll hit `1.1.0`, one more curl still returned the old version because the old pod was still terminating during the rolling update. A re-check showed one pod, image `1.1.0`, all requests `1.1.0`.
